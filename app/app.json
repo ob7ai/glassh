@@ -1,0 +1,17 @@
+{
+  "package_id": "com.ob7.glassh",
+  "edition": "202601",
+  "name": "GLASSH",
+  "version": "0.1.0",
+  "min_app_version": "2.0.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "GLASSH connects to your self-hosted GLASSH gateway over WebSocket to open SSH sessions.",
+      "whitelist": []
+    }
+  ],
+  "supported_languages": ["en"]
+}

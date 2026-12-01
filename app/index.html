@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GLASSH</title>
+  </head>
+  <body>
+    <header>
+      <h1>GLASSH</h1>
+      <p class="sub">Glasses Live Access Secure SHell</p>
+      <p id="bridge-status" class="muted"></p>
+    </header>
+
+    <!-- Active session -->
+    <section id="session" hidden>
+      <div class="row between">
+        <h2 id="session-title"></h2>
+        <button id="disconnect" class="danger small">Disconnect</button>
+      </div>
+      <p id="session-status" class="muted"></p>
+      <pre id="preview"></pre>
+      <form id="input-form" class="row">
+        <input id="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="command" />
+        <button type="submit">Send ⏎</button>
+      </form>
+      <div class="keys">
+        <button data-key="\r">Enter</button>
+        <button data-key="\t">Tab</button>
+        <button data-key="\u001b">Esc</button>
+        <button data-key="\u0003">^C</button>
+        <button data-key="\u0004">^D</button>
+        <button data-key="\u001b[A">↑</button>
+        <button data-key="\u001b[B">↓</button>
+        <button data-key="\u001b[D">←</button>
+        <button data-key="\u001b[C">→</button>
+      </div>
+    </section>
+
+    <!-- Host key prompt -->
+    <section id="hostkey" class="card warn" hidden>
+      <h2>Unknown host key</h2>
+      <p id="hostkey-text"></p>
+      <code id="hostkey-fp"></code>
+      <div class="row">
+        <button id="hostkey-accept">Trust &amp; connect</button>
+        <button id="hostkey-reject" class="danger">Reject</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Hosts</h2>
+      <ul id="host-list" class="list"></ul>
+      <details id="host-details">
+        <summary>Add host</summary>
+        <form id="host-form" class="stack">
+          <input type="hidden" name="id" />
+          <label>Label <input name="label" placeholder="my server" /></label>
+          <label>Address <input name="host" required placeholder="192.168.1.10" autocapitalize="off" /></label>
+          <label>Port <input name="port" type="number" value="22" min="1" max="65535" required /></label>
+          <label>User <input name="username" required autocapitalize="off" /></label>
+          <label>Key <select name="keyId" required></select></label>
+          <div class="row">
+            <button type="submit">Save host</button>
+            <button type="reset" class="secondary">Clear</button>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <section>
+      <h2>Keys</h2>
+      <ul id="key-list" class="list"></ul>
+      <details>
+        <summary>Add private key</summary>
+        <form id="key-form" class="stack">
+          <label>Name <input name="name" required placeholder="laptop ed25519" /></label>
+          <label>Private key (OpenSSH / PEM)
+            <textarea name="privateKey" rows="6" required spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="-----BEGIN OPENSSH PRIVATE KEY-----"></textarea>
+          </label>
+          <label>Passphrase (optional) <input name="passphrase" type="password" autocomplete="off" /></label>
+          <button type="submit">Save key</button>
+        </form>
+      </details>
+    </section>
+
+    <section>
+      <h2>Settings</h2>
+      <form id="settings-form" class="stack">
+        <label>Gateway URL <input name="url" required autocapitalize="off" placeholder="ws://192.168.1.5:8022" /></label>
+        <label>Gateway token <input name="token" type="password" autocomplete="off" /></label>
+        <label>Terminal columns <input name="cols" type="number" min="20" max="200" required /></label>
+        <button type="submit">Save settings</button>
+      </form>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
